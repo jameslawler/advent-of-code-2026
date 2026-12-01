@@ -25,7 +25,7 @@ try {
   const label2 = sortable[1][0];
   const label3 = sortable[2][0];
 
-  // // multiply them together
+  // multiply them together
   const result = label1 * label2 * label3;
 
   console.log(result);
