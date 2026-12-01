@@ -13,7 +13,9 @@ try {
   // sort counts
   const sortable = [];
   for (const entry of Object.entries(labelCounts)) {
-    sortable.push(entry);
+    if (entry[0] !== "") {
+      sortable.push(entry);
+    }
   }
 
   sortable.sort((a, b) => b[1] - a[1]);
