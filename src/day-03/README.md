@@ -14,6 +14,7 @@ The map is a grid where each position either contains a tree (#) or just ground 
 
 For example, each of these small maps contains one square:
 
+```
 #...#
 .....
 .....
@@ -37,9 +38,11 @@ For example, each of these small maps contains one square:
 ##.##
 .#.#.
 .##.#
+```
 
 These maps each contain two squares:
 
+```
 #..#
 .##.
 .##.
@@ -64,22 +67,27 @@ These maps each contain two squares:
 .....
 #.##.
 ..##.
+```
 
 This map contains 5 squares (four small and one large):
 
+```
 #.#.#
 .....
 #.#.#
 .....
 #.#.#
+```
 
 This map contains 30 squares:
 
+```
 #####
 #####
 #####
 #####
 #####
+```
 
 Analyze your map of all the trees in the area. How many squares does the map contain?
 
