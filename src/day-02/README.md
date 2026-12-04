@@ -22,19 +22,19 @@ roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
 ^ initial robot position
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
- ^ robot travels distance 1 to next orange waypoint
+^ robot travels distance 1 to next orange waypoint
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-    ^ robot travels distance 3 to next blue waypoint
+^ robot travels distance 3 to next blue waypoint
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-          ^ robot travels distance 6 to next blue waypoint
+^ robot travels distance 6 to next blue waypoint
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-           ^ robot travels distance 1 to next violet waypoint
+^ robot travels distance 1 to next violet waypoint
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-                ^ robot travels distance 5 to next blue waypoint
+^ robot travels distance 5 to next blue waypoint
 
 After these instructions, the robot has traveled a total distance of 16.
 
@@ -74,3 +74,11 @@ Here are a few more examples:
     The program roygbvroygbvroygbv could be rearranged for a total distance of 103.
 
 Use the Elves' trick to rearrange the instructions in the program. Starting at a red waypoint, what distance would the rearranged program cause the robot to travel?
+
+## Solution Strategy
+
+- The modulous symbol (%) is used to loop through the pattern using an ever increasing distance counter.
+
+- For puzzle two, i made a hard coded "best" order which is essential the reverse order of the original pattern, so that the longest distance is travelled.
+- I then count each letter and generate a new pattern that follows the best order
+- Finally i do the original code to calculate the distance using this new pattern and that is the result.

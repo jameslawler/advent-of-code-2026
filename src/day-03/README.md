@@ -92,3 +92,89 @@ This map contains 30 squares:
 Analyze your map of all the trees in the area. How many squares does the map contain?
 
 ## Puzzle 2
+
+As you're finishing your analysis, one of the Elves points out that the local afforestation protocols don't actually require that the trees be planted in a grid-aligned way. The resulting squares might be rotated!
+
+Your job is once again to count squares, but now, you'll need to include squares at any rotation. For example, these maps each contain one square:
+
+```
+#...#
+.....
+.....
+.....
+#...#
+
+.#...
+....#
+.....
+#....
+...#.
+
+..#..
+.....
+#...#
+.....
+..#..
+
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+```
+
+These maps each contain 6 squares (four small squares, a medium square, and a large square):
+
+```
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+```
+
+This map contains 5 squares:
+
+```
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+```
+
+This map contains 196 squares:
+
+```
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+```
+
+Analyze your map again. Allowing for rotated squares, how many squares does the map contain?
+
+## Solution Strategy
+
+- In the first puzzle I import the data into a matrix array with rows and columns. I store true / false in each item of the array to represent if it contains a tree or not.
+- The code then loops columns by column and row by row. Each time a tree is found then a new loop starts on the same row to find the next tree. Once a tree is found then it calculates the distance between the two trees and as it is a square it can predict where the bottom trees should be.
+- If the bottoms trees are found, then it increases the tree squares counter and at the end that is the result.
+
+- For the second puzzle, the same approach is followed, except when a tree is found, it needs to loop through the rest of the column and rows down. Once the next tree is found, it calculates the distance vertically and horizontally which allows it to predict where the offset bottom left and bottom right trees should be.
+- This approach needs to do more boundary checks, so it does not go outside the matrix array.
+- If all trees are found then the result count is increased.

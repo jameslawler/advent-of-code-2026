@@ -61,3 +61,12 @@ While they're loaded onto the train, you go to help the Elves looking for the re
 This time, you'll need to identify the three least common IDs in the list. In the example list above, the three least common IDs are 45, 78, and 55; these multiply together to produce 193050.
 
 Analyze your list of IDs again. What do you get if you multiply together the three IDs which appear least often?
+
+## Solution Strategy
+
+- Loop through all the labels one by one and group them into a JavaScript object where the key is the label and the value is the increasing count. I used a JavaScript object for speed as it is a O(1) to update the count of a label.
+- Each label and total count are pushed to an array
+- The array is then sorted by the total counts
+- The top three are taken and multiplied together to give the result.
+
+- For puzzle two, the sorting direction is changed.
