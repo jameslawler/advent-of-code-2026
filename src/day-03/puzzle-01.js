@@ -32,9 +32,7 @@ try {
             const distance = k - j;
 
             // check if is a square
-            if (i + distance > rows) {
-              // nothing
-            } else {
+            if (i + distance <= rows) {
               const isBottomLeftATree = treesArray[i + distance][j];
               const isBottomRightATree = treesArray[i + distance][k];
 
