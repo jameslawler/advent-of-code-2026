@@ -108,3 +108,16 @@ Password length: 8
 The actual password start value you would need to use in this example is 100000000000060. After running the string extension algorithm a bit longer, you can find the correct password in the extended string by looking at the 8 letters starting with the 100000000000060th letter: edebcaac.
 
 Add 100000000000000 to your password start. What is the new password?
+
+## Solution Strategy
+
+- For the first puzzle, I simply loop until the password seed length is big enough to pull out the password.
+- The loop uses the step index to pull out a bit of the password seed, reverse it and append it to the end of the password seed.
+- This was easy to retrieve the result as the password start was small.
+
+- For the second puzzle, the password start was moved to the 100 trillion position. This makes brute force next to impossible on my computer.
+- I could calculate that the password seed is increasing at a predictible rate.
+- I found online that there is a calculation called `Gauss` formula to calculate the number of steps needed to reach a total value, and also the reverse to calculate the total from the number of steps.
+- To figure out the password I could calculate the step needed that will happen before the step that will contain the password. Once I know that step, I know where and how long the next slice of the password seed will be. That slice occurs much further back in the password seed, around the 14,000,000 index in the string.
+- I can now generate the password seed until it reaches the minimum length as shows above, and then pull out the slice and reverse it.
+- Finally I could locate the exact password position by adjusting the offsets.
