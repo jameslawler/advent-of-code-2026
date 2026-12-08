@@ -44,3 +44,8 @@ So, in this example, the SHOVEL is at 10185,13797.
 As he hands you the document from the inside of his hat, the Elf warns you to be careful; there are a lot of extra unrelated instructions in there for non-shovel things. What are the coordinates of the SHOVEL?
 
 ## Puzzle 2
+
+## Solution Strategy
+
+- For the first puzzle, I loaded the instructions into an array of strings, and then split each intruction into instruction objects.
+- I then built a recursive function that can take a list of all instructions, and then specfic instruction and find its location. If each instruction points to another instruction, then the recursive function is called again, until a specific location is found.

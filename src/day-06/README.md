@@ -53,3 +53,18 @@ After flipping and rotating the grid appropriately to line up those lights at th
 In the above example, if you were to instead place the light with ID 1 at 11,20, place the light with ID 2 at 10,22, and place the light with ID 3 at 12,20, then the light with ID 7 would end up at coordinates 12,22. (This example uses much smaller coordinates for light IDs 1, 2, and 3 because it unfolds into a much smaller shape than your actual input. Your actual input should use the three coordinates in the list above.)
 
 Once the lighting system is correctly positioned, what are the coordinates of the light with ID 2026?
+
+## Solution Strategy
+
+- In the first puzzle, I first tried to use recursion to find the longest path to an edge node from any 4 connected node, but I could not get this to run.
+- Next I realised that there were exactly 4 corner nodes, 156 edge nodes, and the rest were 4 nodes. It exactly made a grid of 41x41. This means every nodes is connected in the grid.
+- I build the working solution which was to first find a corner node (any one which has only 2 connections)
+- Next follow that corner node along one of the edge directions. An edge node has 3 connections (1 is the node where we came from, the other is the flat edge, and the third is a connection that goes inside the grid and connects to a node that will have 4 connections.)
+- As we find each edge node we add the wire number to a matrix array grid.
+- Once we have the full edge, then we can add all the subsequent rows.
+- We follow a similar tactic, except each node now connects to 4 other nodes.
+- We can automatically exclude the node we came from.
+- From the three remaining connections we can check each one and find if it has a link to the node that is in the matrix grid one row up. This allows us to map out each full row, and we can repeat that for the entire grid.
+- Finally we can find the exact center of the grid by dividing width and height by 2 and indexing the matrix array.
+
+- For puzzle two, i just tried each of the 4 corners, until the postions of id 1, 2, and 3 aligned with the gaps as shown in the question. Then i found the offset for the row and column. Once i had that, i could find the ID requested and apply the same offsets to get the result.
