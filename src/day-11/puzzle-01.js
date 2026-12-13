@@ -12,6 +12,7 @@ try {
     const cleanInstruction = instruction.substring(6);
     const [expression, condition] = cleanInstruction.split(" if ");
 
+    // check condition
     if (!!condition) {
       const [conditionLeft, conditionSign, conditionRight] =
         condition.split(" ");
@@ -32,6 +33,7 @@ try {
       }
     }
 
+    // evaluate expression
     if (!!expression) {
       const [expressionLeft, expressionSign, expressionRight] =
         expression.split(" ");
